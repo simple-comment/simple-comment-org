@@ -396,6 +396,35 @@
           <a href="https://github.com/rendall/simple-comment">View on GitHub</a>
         </p>
       </section>
+      <section class="simple-comment intro">
+        <h2 class="simple-comment-logotype">Simple Comment newsletter</h2>
+        <p class="instructions">
+          Subscribe for Simple Comment news and updates.
+        </p>
+        <form
+          class="contact-form"
+          name="contact"
+          method="POST"
+          netlify-honeypot="city"
+          netlify="netlify"
+        >
+          <div class="input-field">
+            <label for="name">name</label>
+            <input name="name" id="name" required />
+          </div>
+          <div class="input-field">
+            <label for="email">email</label>
+            <input type="email" name="email" id="email" required />
+          </div>
+          <div class="hide">
+            <!-- spam prevention: this should remain empty -->
+            <label for="city">city</label>
+            <input name="city" id="city" />
+          </div>
+
+          <button type="submit">Join</button>
+        </form>
+      </section>
       <footer class="showcase-footer">
         <nav aria-label="Project resources">
           <a href="https://github.com/rendall/simple-comment">GitHub</a>
