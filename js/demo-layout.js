@@ -24,12 +24,25 @@ const collapse = createControl("Collapse discussion", "▴")
 let list = null
 let expanded = false
 
+// Scroll offsets can be fractional even though the two heights are rounded.
+const shadowStrength = (distance) =>
+  distance <= 1 ? 0 : Math.min(distance / 16, 1)
+
+function updateShadows() {
+  if (!list) return
+  const overflow = expanded ? 0 : list.scrollHeight - list.clientHeight
+  const above = Math.max(0, Math.min(list.scrollTop, overflow))
+  list.style.setProperty("--shadow-top", shadowStrength(above))
+  list.style.setProperty("--shadow-bottom", shadowStrength(overflow - above))
+}
+
 function updateVisibility() {
   const hideToggle =
     !list || (!expanded && list.scrollHeight <= list.clientHeight)
   if (hideToggle && document.activeElement === toggle) list?.focus()
   toggle.hidden = hideToggle
   collapse.hidden = !list || !expanded
+  updateShadows()
 }
 
 function setExpanded(value) {
@@ -52,11 +65,12 @@ collapse.addEventListener("click", () => {
 })
 
 const resize = new ResizeObserver(updateVisibility)
-function syncList() {
+function syncList(changes = []) {
   const next = widget.querySelector(
     ".simple-comment-discussion > ul.comment-replies.is-root"
   )
   if (next !== list) {
+    list?.removeEventListener("scroll", updateShadows)
     resize.disconnect()
     list = next
     if (list) {
@@ -65,10 +79,22 @@ function syncList() {
       list.setAttribute("aria-label", "Threaded discussion")
       list.before(toggle)
       list.after(collapse)
+      list.addEventListener("scroll", updateShadows, { passive: true })
       resize.observe(list)
+      for (const comment of list.children) resize.observe(comment)
     }
     setExpanded(false)
   } else {
+    // At the height cap a reply or font change can resize only the comments.
+    for (const change of changes) {
+      if (change.target !== list) continue
+      for (const node of change.removedNodes) {
+        if (node instanceof Element) resize.unobserve(node)
+      }
+      for (const node of change.addedNodes) {
+        if (node instanceof Element) resize.observe(node)
+      }
+    }
     updateVisibility()
   }
 }

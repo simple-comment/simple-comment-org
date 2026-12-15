@@ -235,6 +235,44 @@
         max-height: 65dvh;
         overflow-y: auto;
         padding-inline-end: 0.75rem;
+        scroll-padding-block: 12px;
+      }
+
+      /* Keep the shadows at the viewport edges without taking up list space. */
+      #showcase-comment-list::before,
+      #showcase-comment-list::after {
+        content: "";
+        display: block;
+        position: sticky;
+        z-index: 1;
+        pointer-events: none;
+        box-sizing: border-box;
+        height: 12px;
+        margin-inline-end: -0.75rem;
+        opacity: var(--edge-strength);
+        background: linear-gradient(#09284b29, #09284b0d 45%, transparent);
+      }
+
+      #showcase-comment-list::before {
+        top: 0;
+        margin-bottom: -12px;
+        --edge-strength: var(--shadow-top, 0);
+      }
+
+      #showcase-comment-list::after {
+        bottom: 0;
+        margin-top: -12px;
+        transform: scaleY(-1);
+        --edge-strength: var(--shadow-bottom, 0);
+      }
+
+      @media (forced-colors: active) {
+        #showcase-comment-list::before,
+        #showcase-comment-list::after {
+          background: none;
+          border-top: 1px solid CanvasText;
+          opacity: min(1, var(--edge-strength) * 16);
+        }
       }
 
       #simple-comment.showcase-expanded
