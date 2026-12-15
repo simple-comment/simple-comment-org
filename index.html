@@ -201,11 +201,13 @@
         box-shadow: 0 0 0.3rem 0 rgba(50, 135, 230, 0.5);
       }
 
-      #discussion-layout:not([hidden]) {
+      .discussion-layout:not([hidden]) {
         display: flex;
         align-items: center;
         gap: 0.4rem;
         margin: 0.75rem 0 0.5rem auto;
+        min-height: 2.75rem;
+        scroll-margin-top: 0.75rem;
         padding: 0.35rem 0.45rem 0.35rem 0.65rem;
         border: none;
         color: #23466b;
@@ -216,16 +218,15 @@
         width: fit-content;
       }
 
-      #discussion-layout-label:hover {
+      .discussion-layout:hover .discussion-layout-label {
         text-decoration: underline;
       }
 
-      #discussion-layout-icon {
+      .discussion-layout-icon {
         font-size: 1.5rem;
-        margin-left: -0.4rem;
       }
 
-      #simple-comment.showcase-expanded #discussion-layout {
+      #simple-comment.showcase-expanded .discussion-layout {
         background: #edf5fd;
       }
 
@@ -264,7 +265,7 @@
 
       .showcase-header a:focus-visible,
       .showcase-intro a:focus-visible,
-      #discussion-layout:focus-visible,
+      .discussion-layout:focus-visible,
       .showcase-demo > p a:focus-visible,
       .showcase-footer a:focus-visible,
       #simple-comment
@@ -405,6 +406,7 @@
           type="module"
           src="https://simple-comment.netlify.app/js/simple-comment.js"
         ></script>
+        <script type="module" src="/js/demo-layout.js"></script>
       </section>
       <section class="simple-comment intro">
         <h2 class="simple-comment-logotype">Simple Comment newsletter</h2>
