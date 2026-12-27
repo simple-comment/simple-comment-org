@@ -2,3 +2,14 @@
   for = "/*"
   [headers.values]
     Content-Security-Policy = "script-src 'self' https://simple-comment.netlify.app"
+
+# The Code of Conduct links here. Serve the same form at both addresses.
+[[redirects]]
+  from = "/conduct.html"
+  to = "/contact.html"
+  status = 200
+
+[[redirects]]
+  from = "/conduct"
+  to = "/contact.html"
+  status = 200

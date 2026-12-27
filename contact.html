@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Report a Code of Conduct violation · Simple Comment</title>
+    <link rel="canonical" href="https://simplecomment.org/conduct.html" />
+    <link rel="stylesheet" href="/css/conduct.css" />
+  </head>
+  <body>
+    <header>
+      <a href="/">
+        <img src="/img/simple-comment-logo.svg" width="46" height="46" alt="" />
+        Simple Comment
+      </a>
+    </header>
+    <main>
+      <h1>Report a Code of Conduct violation</h1>
+      <p>
+        Use this page to report a possible violation of the
+        <a href="https://github.com/rendall/simple-comment/pull/595"
+          >Simple Comment Code of Conduct</a
+        >.
+      </p>
+      <p>
+        Please describe what happened and include any information that might
+        help us understand the circumstances.
+      </p>
+      <p class="recipient">
+        <img
+          src="/img/showcase/shield-check.svg"
+          width="24"
+          height="24"
+          alt=""
+        />
+        <span
+          >Your report will go directly to <strong>Rendall</strong>, the
+          project’s maintainer, and will be treated discreetly.</span
+        >
+      </p>
+
+      <!-- The newsletter already uses the Netlify form name "contact". -->
+      <form
+        name="conduct-report"
+        method="post"
+        action="/report-sent"
+        data-netlify="true"
+        netlify-honeypot="city"
+      >
+        <label for="message">Your message</label>
+        <textarea
+          id="message"
+          name="message"
+          rows="6"
+          required
+          dir="auto"
+        ></textarea>
+
+        <label for="email">Your email address <span>(optional)</span></label>
+        <input type="email" name="email" id="email" autocomplete="email" />
+
+        <div hidden>
+          <label for="city">City</label>
+          <input
+            type="text"
+            name="city"
+            id="city"
+            autocomplete="off"
+            tabindex="-1"
+          />
+        </div>
+
+        <button type="submit">Send report</button>
+        <p class="alternative">
+          If the incident occurred on GitHub, you may also
+          <a
+            href="https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam"
+            >report it directly to GitHub Support</a
+          >.
+        </p>
+      </form>
+    </main>
+  </body>
+</html>
